@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  yayinla:
+  derle:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -33,5 +30,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/portfolio/browser
+
+  # Ayrı iş: aynı işte paket, GitHub onu listelemeden aranıp bulunamıyordu
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v4
