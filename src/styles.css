@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  --bg: #050608;
+  --ink: #f4f6fc;
+  --soft: #9ba7c6;
+  --accent: #1f4be0;
+  --wire: #8fb0ff;
+  /* Üst menünün altındaki buğunun rengi; koyu temada proje sayfası kendi rengini verir */
+  --haze: color-mix(in srgb, var(--page-bg, var(--bg)) 32%, transparent);
+  --pad: clamp(1rem, 2.6vw, 2.75rem);
+  --radius: clamp(0.9rem, 1.5vw, 1.4rem);
+  --h2: clamp(2.5rem, 5.4vw, 6rem);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #edf1fb;
+  --ink: #0a1230;
+  --soft: #505c7d;
+  --wire: #1f4be0;
+  --haze: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--accent); color: #fff; }
+
+.round-cursor, .round-cursor * { cursor: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

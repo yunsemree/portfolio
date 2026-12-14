@@ -1,0 +1,34 @@
+/* Koyu temada sayfa projenin kendi rengini alır, açık temada sitenin zemininde kalır */
+:host-context(:root:not([data-theme='light'])) { --bg: var(--page-bg); --ink: var(--page-ink); }
+:host { display: block; min-height: 100svh; background: var(--bg); color: var(--ink); }
+main { padding: 0 var(--pad); }
+.top { min-height: 100svh; display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 3rem; padding: 6.5rem 0 var(--pad); }
+.text { display: flex; flex-direction: column; align-items: flex-start; }
+.back { text-underline-offset: 0.2em; padding: 0.5rem 0; }
+h1 { margin-top: auto; font-size: clamp(2.9rem, 6.2vw, 7rem); line-height: 0.94; letter-spacing: -0.055em; font-weight: 500; text-wrap: balance; }
+.summary { font-size: 1.3rem; line-height: 1.4; max-width: 34ch; margin-top: 1.6rem; }
+.visit { display: inline-flex; align-items: center; min-height: 3.25rem; margin-top: 1.8rem; padding: 0 1.5rem; border-radius: 99px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 550; }
+.visit:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.frame { border-radius: var(--radius); overflow: hidden; align-self: end; position: relative; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+.details { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem 3rem; padding: clamp(5rem, 10vw, 10rem) 0; }
+.prose { grid-column: 2; grid-row: 1; }
+.prose p { font-size: clamp(1.35rem, 2.1vw, 2.1rem); line-height: 1.28; letter-spacing: -0.025em; max-width: 34ch; text-wrap: pretty; }
+.prose p + p { margin-top: 1.5em; }
+.stack { grid-column: 1; grid-row: 1; }
+h2 { font-size: 1rem; font-weight: 400; margin-bottom: 0.6rem; }
+ul { list-style: none; margin: 0; padding: 0; font-size: 1.3rem; line-height: 1.5; }
+.shots { display: grid; gap: 1rem; }
+.shots img { width: 100%; height: auto; border-radius: var(--radius); }
+.next { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 6rem); padding: 1.5rem 0 2.5rem; border-top: 1.5px solid; text-decoration: none; }
+.next strong { font-size: clamp(2rem, 5.4vw, 6rem); letter-spacing: -0.05em; line-height: 1; font-weight: 500; }
+.next:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr; min-height: 0; padding-top: 5.75rem; }
+  h1 { margin-top: 2rem; }
+  .frame { margin-top: 1.5rem; }
+  .details { grid-template-columns: 1fr; }
+  .prose, .stack { grid-column: 1; grid-row: auto; }
+}

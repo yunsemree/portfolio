@@ -1,0 +1,86 @@
+<main>
+  <section class="hero">
+    <div class="intro"><h1>{{ lang.t(ui.intro) }}</h1></div>
+    <div #stage class="stage"></div>
+    <app-network [area]="stage" />
+    <div class="under">
+      <span>{{ lang.t(ui.place) }}</span>
+      <span class="wide">{{ lang.t(ui.hint) }}</span>
+      <span class="narrow">{{ lang.t(ui.hintSmall) }}</span>
+    </div>
+  </section>
+
+  <section class="statement">
+    <h2>{{ lang.t(ui.statement) }}</h2>
+    <p>{{ lang.t(ui.statementBody) }}</p>
+  </section>
+
+  <section class="work">
+    <div class="head">
+      <h2>{{ lang.t(ui.work) }}</h2>
+      <p>{{ lang.t(ui.workNote) }}</p>
+    </div>
+    <div class="grid">
+      @for (p of projects; track p.slug) {
+        <a class="project" [routerLink]="['/proje', p.slug]">
+          <span class="frame">
+            <img [src]="p.image" [alt]="lang.t(p.imageAlt)" [width]="p.width" [height]="p.height" loading="lazy"
+              [style.view-transition-name]="'p-' + p.slug" />
+          </span>
+          <span class="kind">{{ lang.t(p.kind) }}</span>
+          <h3>{{ lang.t(p.title) }}</h3>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="jobs">
+    <h2>{{ lang.t(ui.jobs) }}</h2>
+    @for (job of jobs; track job.company; let first = $first) {
+      <details [open]="first">
+        <summary>
+          <h3>{{ job.company }}</h3>
+          <span>{{ lang.t(job.role) }}</span>
+          <span class="when">{{ lang.t(job.when) }}</span>
+        </summary>
+        <div class="body">
+          <p class="about">{{ lang.t(job.about) }}</p>
+          <div>
+            <ul>
+              @for (point of job.points; track point.tr) { <li>{{ lang.t(point) }}</li> }
+            </ul>
+            <p class="stack">{{ job.stack }}</p>
+          </div>
+        </div>
+      </details>
+    }
+  </section>
+
+  <section class="tools">
+    <h2>{{ lang.t(ui.tools) }}</h2>
+    <dl>
+      @for (tool of tools; track tool.items) {
+        <div><dt>{{ lang.t(tool.name) }}</dt><dd>{{ tool.items }}</dd></div>
+      }
+    </dl>
+  </section>
+
+  <section class="tools">
+    <h2>{{ lang.t(ui.study) }}</h2>
+    <dl>
+      @for (s of schools; track s.when) {
+        <div><dt>{{ lang.t(s.school) }}, {{ s.when }}</dt><dd>{{ lang.t(s.name) }}</dd></div>
+      }
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <h2>{{ lang.t(ui.contact) }}</h2>
+  <a class="mail" [href]="'mailto:' + me.email">{{ me.email }}</a>
+  <div class="links">
+    <a [href]="me.github" target="_blank" rel="noopener">GitHub</a>
+    <a [href]="me.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <span>{{ lang.t(ui.place) }}</span>
+  </div>
+</footer>

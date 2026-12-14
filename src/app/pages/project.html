@@ -1,0 +1,39 @@
+<main>
+  <section class="top">
+    <div class="text">
+      <a class="back" routerLink="/">{{ lang.t(ui.back) }}</a>
+      <h1>{{ lang.t(project().title) }}</h1>
+      <p class="summary">{{ lang.t(project().summary) }}</p>
+      @if (project().link; as link) {
+        <a class="visit" [href]="link" target="_blank" rel="noopener">{{ lang.t(ui.visit) }}</a>
+      }
+    </div>
+    <div class="frame" [style.aspect-ratio]="project().width + ' / ' + project().height">
+      <img [src]="project().image" [alt]="lang.t(project().imageAlt)" [width]="project().width" [height]="project().height"
+        [style.view-transition-name]="'p-' + project().slug" />
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="prose">
+      @for (d of project().details; track d.tr) { <p>{{ lang.t(d) }}</p> }
+    </div>
+    <div class="stack">
+      <h2>{{ lang.t(ui.stack) }}</h2>
+      <ul>@for (s of project().stack; track s) { <li>{{ s }}</li> }</ul>
+    </div>
+  </section>
+
+  @if (project().shots; as shots) {
+    <section class="shots">
+      @for (shot of shots; track shot.src) {
+        <img [src]="shot.src" [alt]="lang.t(shot.alt)" width="1440" height="900" loading="lazy" />
+      }
+    </section>
+  }
+
+  <a class="next" [routerLink]="['/proje', next().slug]">
+    <span>{{ lang.t(ui.next) }}</span>
+    <strong>{{ lang.t(next().title) }}</strong>
+  </a>
+</main>
