@@ -16,7 +16,7 @@ const GROUPS: Record<string, { name: T; spot: Spot }> = {
   izleme: { name: { tr: 'İzleme', en: 'Monitoring' }, spot: [17, 0.345, 0.76] },
   yayin: { name: { tr: 'Yayın', en: 'Deployment' }, spot: [17, 0.54, 0.77] },
   veri: { name: { tr: 'Veri', en: 'Data' }, spot: [17, 0.635, 0.5] },
-  mesaj: { name: { tr: 'Mesajlaşma', en: 'Messaging' }, spot: [17, 0.59, 0.21] },
+  mesaj: { name: { tr: 'Mesajlaşma', en: 'Messaging' }, spot: [17, 0.59, 0.18] },
 };
 const NODES: Record<string, Spot> = {
   '.NET': [58, 0.455, 0.48],
@@ -43,21 +43,21 @@ const NODES: Record<string, Spot> = {
   Kubernetes: [13, 0.553, 0.925],
   'Argo CD': [9, 0.63, 0.885],
   'GitHub Actions': [9, 0.65, 0.755],
-  MassTransit: [20, 0.7, 0.21],
-  'Quorum Queue': [12, 0.83, 0.16],
-  RabbitMQ: [22, 0.93, 0.14],
+  MassTransit: [20, 0.7, 0.17],
+  'Quorum Queue': [12, 0.83, 0.13],
+  RabbitMQ: [22, 0.93, 0.11],
   'EF Core': [21, 0.728, 0.5],
   RDBMS: [23, 0.88, 0.545],
   'SQL Server': [15, 0.95, 0.36],
   PostgreSQL: [18, 0.955, 0.54],
   MySQL: [14, 0.945, 0.72],
-  MongoDB: [14, 0.72, 0.73],
-  Redis: [17, 0.8, 0.77],
+  MongoDB: [14, 0.69, 0.85],
+  Redis: [17, 0.74, 0.91],
 };
-/** Bir düğümün özellikleri; merkezin çevresine güneş ışını gibi saçılır. ad: açı (derece, 0 sağ, 90 aşağı) */
-const FEATURES: Record<string, Record<string, number>> = {
-  MassTransit: { Consumer: -145, Retry: -90, Saga: -52, Outbox: 28 },
-  'EF Core': { LINQ: -145, Migrations: -90, 'Change Tracking': -35, Concurrency: 55, 'Split Query': 128 },
+/** Bir düğümün özellikleri; altından kıvrılan dallarla alt alta dizilir */
+const FEATURES: Record<string, string[]> = {
+  MassTransit: ['Consumer', 'Retry', 'Saga', 'Outbox'],
+  'EF Core': ['LINQ', 'Migrations', 'Split Query', 'Concurrency', 'Change Tracking'],
 };
 /** [kaynak, hedef, tel sayısı] */
 const EDGES: [string, string, number][] = [
@@ -73,7 +73,7 @@ const EDGES: [string, string, number][] = [
   ['mesaj', 'MassTransit', 6], ['MassTransit', 'Quorum Queue', 6], ['Quorum Queue', 'RabbitMQ', 6],
   ['veri', 'EF Core', 6], ['EF Core', 'RDBMS', 6],
   ['RDBMS', 'SQL Server', 5], ['RDBMS', 'PostgreSQL', 5], ['RDBMS', 'MySQL', 5],
-  ...Object.entries(FEATURES).flatMap(([of, items]) => Object.keys(items).map((item): [string, string, number] => [of, item, 1])),
+  ...Object.entries(FEATURES).flatMap(([of, items]) => items.map((item): [string, string, number] => [of, item, 1])),
 ];
 
 const WHITE = '#ffffff';
@@ -126,7 +126,7 @@ export class Network {
     ].map(({ label, group, spot: [r] }) => ({ label, group, leaf: false, half: r, hx: 0, hy: 0, x: 0, y: 0, vx: 0, vy: 0, r }));
     const byName = (label: string) => nodes.find((n) => n.label === label)!;
     for (const [of, items] of Object.entries(FEATURES)) {
-      for (const label of Object.keys(items)) nodes.push({ label, leaf: true, half: 4.5, center: byName(of), hx: 0, hy: 0, x: 0, y: 0, vx: 0, vy: 0, r: 4.5 });
+      for (const label of items) nodes.push({ label, leaf: true, half: 4.5, center: byName(of), hx: 0, hy: 0, x: 0, y: 0, vx: 0, vy: 0, r: 4.5 });
     }
     const edges: Edge[] = EDGES.map(([a, b, n], i) => ({ a: byName(a), b: byName(b), n, ox: 0, oy: 0, vx: 0, vy: 0, glow: 0, phase: i * 0.37 }));
     // Her düğümün altında kalan dal; başlığın üzerine gelince tamamı yanar
@@ -172,10 +172,9 @@ export class Network {
       });
       for (const n of nodes) {
         if (!n.center) continue;
-        const angle = (FEATURES[n.center.label][n.label] * Math.PI) / 180;
-        const reach = n.center.r + Math.max(44 * scale, 34);
-        n.hx = Math.cos(angle) * reach;
-        n.hy = Math.sin(angle) * reach;
+        const row = FEATURES[n.center.label].indexOf(n.label);
+        n.hx = n.center.r + 26 * scale;
+        n.hy = n.center.r + Math.max(34 * scale, 29) + row * Math.max(25 * scale, 19);
         n.x = n.center.x + n.hx;
         n.y = n.center.y + n.hy;
       }
@@ -189,10 +188,10 @@ export class Network {
       const ea = t * e.a.r * 0.72, eb = t * e.b.r * 0.72;
       const fan = t * e.n * 2.6 * scale;
       const px = e.ox * bend, py = e.oy * bend;
-      // Özellikler merkezden düz ışın olarak çıkar
+      // Özellik dalları merkezden aşağı inip noktaya yandan girer
       if (e.b.leaf) {
         const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
-        return [e.a.x, e.a.y, e.a.x + dx / 3 + px, e.a.y + dy / 3 + py, e.a.x + (dx * 2) / 3 + px, e.a.y + (dy * 2) / 3 + py, e.b.x, e.b.y];
+        return [e.a.x, e.a.y, e.a.x + px, e.a.y + dy * 0.6 + py, e.a.x + dx * 0.15 + px, e.b.y + py, e.b.x, e.b.y];
       }
       // Tel, iki uç birbirine hangi yönde uzaksa o yönde çıkar
       if (Math.abs(e.b.hy - e.a.hy) > Math.abs(e.b.hx - e.a.hx)) {
@@ -211,10 +210,10 @@ export class Network {
       g.clearRect(0, 0, w, h);
       for (const e of edges) {
         const dim = hover && !lit(e);
-        g.lineWidth = ((e.b.leaf ? 1.7 : 1.15) + e.glow * 0.5) * Math.max(scale, 0.8);
+        g.lineWidth = (1.15 + e.glow * 0.5) * Math.max(scale, 0.8);
         for (let k = 0; k < e.n; k++) {
           const c = curve(e, k);
-          g.globalAlpha = dim ? 0.16 : e.b.leaf ? 1 : 0.62 + e.glow * 0.38;
+          g.globalAlpha = dim ? 0.16 : 0.62 + e.glow * 0.38;
           g.strokeStyle = e.glow > 0.5 ? color.ink : color.wire;
           if (drawn < 1) { g.setLineDash([2400]); g.lineDashOffset = 2400 * (1 - drawn); }
           g.beginPath();
@@ -278,10 +277,8 @@ export class Network {
         }
         if (n.leaf) {
           g.font = `450 ${Math.max(14 * scale, 12)}px 'Familjen Grotesk Variable', sans-serif`;
-          // Yazı ışının dışa bakan ucunda durur
-          const side = Math.abs(n.hx) < 4 ? 0 : Math.sign(n.hx);
-          const x = n.x + side * 11, y = n.y + (side ? 1 : -15);
-          g.textAlign = side > 0 ? 'left' : side < 0 ? 'right' : 'center';
+          const x = n.x + 11, y = n.y + 1;
+          g.textAlign = 'left';
           g.strokeStyle = color.bg;
           g.lineWidth = 5;
           g.lineJoin = 'round';
