@@ -2,15 +2,15 @@ import { DOCUMENT, Injectable, afterNextRender, inject, signal } from '@angular/
 
 export type Theme = 'dark' | 'light';
 
-/** Koyu tema varsayılandır. Kayıtlı açık temayı, sayfa çizilmeden index.html'deki betik uygular. */
+/** Açık tema varsayılandır. Kayıtlı koyu temayı, sayfa çizilmeden index.html'deki betik uygular. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);
-  readonly current = signal<Theme>('dark');
+  readonly current = signal<Theme>('light');
 
   constructor() {
     afterNextRender(() => {
-      if (this.doc.documentElement.dataset['theme'] === 'light') this.set('light');
+      if (this.doc.documentElement.dataset['theme'] === 'dark') this.set('dark');
     });
   }
 
