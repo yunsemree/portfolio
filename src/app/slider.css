@@ -13,7 +13,7 @@ button { flex: 0 1 3rem; padding: 0.75rem 0; border: 0; background: none; color:
 button span { display: block; height: 3px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background 0.2s; }
 button:hover span { background: color-mix(in srgb, var(--ink) 45%, transparent); }
 i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
-.on i { transform: none; animation: fill 5s linear; }
+.on i { transform: none; animation: fill 3.5s linear; }
 /* Üstünde durunca, klavyeyle gelince ya da ekranda değilken bekler */
 :host(:hover) .on i, :host(:focus-within) .on i, :host(.away) .on i { animation-play-state: paused; }
 :host(.held) .on i { animation: none; }
