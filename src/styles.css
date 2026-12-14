@@ -7,7 +7,7 @@
   --wire: #8fb0ff;
   /* Üst menünün altındaki buğunun rengi; koyu temada proje sayfası kendi rengini verir */
   --haze: color-mix(in srgb, var(--page-bg, var(--bg)) 32%, transparent);
-  --pad: clamp(1rem, 2.6vw, 2.75rem);
+  --pad: clamp(1.25rem, 5vw, 6.5rem);
   --radius: clamp(0.9rem, 1.5vw, 1.4rem);
   --h2: clamp(2.5rem, 5.4vw, 6rem);
 }
