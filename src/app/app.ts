@@ -50,8 +50,13 @@ import { ThemeService } from './theme';
       button, .solid { padding: 0 0.9rem; }
       .theme { padding: 0; }
     }
+    @media (max-width: 389px) {
+      .name { font-size: 1rem; }
+      button, .solid { padding: 0 0.7rem; white-space: nowrap; }
+      .theme { width: 2.5rem; padding: 0; }
+    }
     /* Çok dar telefonda yer kalmıyor; e-posta sayfanın altında da var */
-    @media (max-width: 350px) { .solid { display: none; } }
+    @media (max-width: 358px) { .solid { display: none; } }
   `,
 })
 export class App {
