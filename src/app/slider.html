@@ -1,0 +1,24 @@
+<a #track class="track" [routerLink]="['/proje', project().slug]" tabindex="-1" draggable="false"
+  (scroll)="scrolled()" (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up($event)" (pointercancel)="up($event)"
+  [style.view-transition-name]="'p-' + project().slug">
+  <span class="slide">
+    <img class="cover" [src]="project().image" [alt]="lang.t(project().imageAlt)" [width]="project().width" [height]="project().height"
+      loading="lazy" draggable="false" />
+  </span>
+  @for (shot of project().shots; track $index) {
+    <span class="slide screens" [style.background]="project().bg">
+      @for (s of shot; track s.src) {
+        <img [class.phone]="s.height > s.width" [src]="s.src" [alt]="lang.t(s.alt)" [width]="s.width" [height]="s.height"
+          [attr.loading]="near() ? 'eager' : 'lazy'" draggable="false" />
+      }
+    </span>
+  }
+</a>
+<div class="bars">
+  @for (i of slides(); track i) {
+    <button type="button" [class.on]="i === index()" [attr.aria-current]="i === index() ? 'true' : null"
+      [attr.aria-label]="lang.t(ui.image) + ' ' + (i + 1) + ' / ' + count()" (click)="pick(i)">
+      <span><i (animationend)="advance()"></i></span>
+    </button>
+  }
+</div>

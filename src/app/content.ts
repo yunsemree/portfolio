@@ -37,8 +37,17 @@ export const ui = {
   back: { tr: 'Ana sayfa', en: 'Home' },
   next: { tr: 'Sıradaki', en: 'Next' },
   stack: { tr: 'Teknolojiler', en: 'Stack' },
+  image: { tr: 'Görsel', en: 'Image' },
+  sample: { tr: 'Uygulama ekranlarındaki kayıtlar örnek veridir.', en: 'Records shown in the app screens are sample data.' },
   visit: { tr: 'Siteye git', en: 'Visit the site' },
 } satisfies Record<string, T>;
+
+export interface Shot {
+  src: string;
+  alt: T;
+  width: number;
+  height: number;
+}
 
 export interface Project {
   slug: string;
@@ -55,7 +64,8 @@ export interface Project {
   bg: string;
   ink: string;
   link?: string;
-  shots?: { src: string; alt: T }[];
+  /** Ürün ekranları; her satır slider’da bir kare, telefon ekranları yan yana durur */
+  shots: Shot[][];
 }
 
 export const projects: Project[] = [
@@ -88,6 +98,17 @@ export const projects: Project[] = [
     height: 1100,
     bg: '#0b1b45',
     ink: '#f4f6fc',
+    shots: [
+      [
+        { src: 'work/muhasebe-pano.webp', alt: { tr: 'Gelir, gider, alacak ve borç özetini gösteren pano', en: 'Dashboard with income, expenses, receivables and payables' }, width: 1920, height: 1200 },
+      ],
+      [
+        { src: 'work/muhasebe-kasa.webp', alt: { tr: 'Aylık dönem özetiyle kasa hareketleri', en: 'Cash register entries with the monthly summary' }, width: 1920, height: 1200 },
+      ],
+      [
+        { src: 'work/muhasebe-kredi.webp', alt: { tr: 'Kredinin taksit taksit ödeme planı', en: 'Loan repayment plan, instalment by instalment' }, width: 1920, height: 1200 },
+      ],
+    ],
   },
   {
     slug: 'imamoglu-mermer',
@@ -119,8 +140,16 @@ export const projects: Project[] = [
     ink: '#f4f6fc',
     link: 'https://imamoglumermer.com.tr',
     shots: [
-      { src: 'work/mermer-site.jpg', alt: { tr: 'İmamoğlu Mermer ana sayfası', en: 'İmamoğlu Mermer home page' } },
-      { src: 'work/mermer-site-2.jpg', alt: { tr: 'İmamoğlu Mermer hizmetler bölümü', en: 'İmamoğlu Mermer services section' } },
+      [
+        { src: 'work/mermer-site.webp', alt: { tr: 'İmamoğlu Mermer ana sayfası', en: 'İmamoğlu Mermer home page' }, width: 1800, height: 1125 },
+      ],
+      [
+        { src: 'work/mermer-projeler.webp', alt: { tr: 'İmamoğlu Mermer projeler sayfası', en: 'İmamoğlu Mermer projects page' }, width: 1800, height: 1125 },
+      ],
+      [
+        { src: 'work/mermer-mobil-ozet.webp', alt: { tr: 'Telefon uygulamasında canlı ziyaretçi özeti', en: 'Live visitor summary in the phone app' }, width: 780, height: 1688 },
+        { src: 'work/mermer-mobil-sorular.webp', alt: { tr: 'Telefon uygulamasında cevap bekleyen sorular', en: 'Questions waiting for an answer in the phone app' }, width: 780, height: 1688 },
+      ],
     ],
   },
   {
@@ -144,6 +173,16 @@ export const projects: Project[] = [
     height: 1100,
     bg: '#1f4be0',
     ink: '#f4f6fc',
+    shots: [
+      [
+        { src: 'work/can-ana.webp', alt: { tr: 'Aracın devir, hız ve sıcaklık bilgisi', en: 'The car’s rpm, speed and temperature' }, width: 780, height: 1688 },
+        { src: 'work/can-devir.webp', alt: { tr: 'Motor devri göstergesi', en: 'Engine speed gauge' }, width: 780, height: 1688 },
+      ],
+      [
+        { src: 'work/can-ham.webp', alt: { tr: 'Ham CAN çerçeveleri, değişen baytlar işaretli', en: 'Raw CAN frames with changing bytes highlighted' }, width: 780, height: 1688 },
+        { src: 'work/can-ariza.webp', alt: { tr: 'Okunan arıza kodları', en: 'Fault codes read from the car' }, width: 780, height: 1688 },
+      ],
+    ],
   },
 ];
 

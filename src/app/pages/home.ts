@@ -4,10 +4,12 @@ import { RouterLink } from '@angular/router';
 import { jobs, me, projects, schools, tools, ui } from '../content';
 import { Network } from '../hero/network';
 import { LangService } from '../lang';
+import { Slider } from '../slider';
+import { Unfold } from '../unfold';
 
 @Component({
   selector: 'app-home',
-  imports: [Network, RouterLink],
+  imports: [Network, RouterLink, Slider, Unfold],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

@@ -21,6 +21,8 @@ h2 { font-size: 1rem; font-weight: 400; margin-bottom: 0.6rem; }
 ul { list-style: none; margin: 0; padding: 0; font-size: 1.3rem; line-height: 1.5; }
 .shots { display: grid; gap: 1rem; }
 .shots img { width: 100%; height: auto; border-radius: var(--radius); }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); justify-content: center; gap: clamp(1rem, 4vw, 4rem); padding: clamp(1rem, 5vw, 5rem); border-radius: var(--radius); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.shots p { color: color-mix(in srgb, var(--ink) 75%, transparent); font-size: 0.95rem; }
 .next { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 6rem); padding: 1.5rem 0 2.5rem; border-top: 1.5px solid; text-decoration: none; }
 .next strong { font-size: clamp(2rem, 5.4vw, 6rem); letter-spacing: -0.05em; line-height: 1; font-weight: 500; }
 .next:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }

@@ -22,14 +22,13 @@
     </div>
     <div class="grid">
       @for (p of projects; track p.slug) {
-        <a class="project" [routerLink]="['/proje', p.slug]">
-          <span class="frame">
-            <img [src]="p.image" [alt]="lang.t(p.imageAlt)" [width]="p.width" [height]="p.height" loading="lazy"
-              [style.view-transition-name]="'p-' + p.slug" />
-          </span>
-          <span class="kind">{{ lang.t(p.kind) }}</span>
-          <h3>{{ lang.t(p.title) }}</h3>
-        </a>
+        <article class="project">
+          <app-slider [project]="p" />
+          <a [routerLink]="['/proje', p.slug]">
+            <span class="kind">{{ lang.t(p.kind) }}</span>
+            <h3>{{ lang.t(p.title) }}</h3>
+          </a>
+        </article>
       }
     </div>
   </section>
@@ -37,7 +36,7 @@
   <section class="jobs">
     <h2>{{ lang.t(ui.jobs) }}</h2>
     @for (job of jobs; track job.company; let first = $first) {
-      <details [open]="first">
+      <details appUnfold [open]="first">
         <summary>
           <h3>{{ job.company }}</h3>
           <span>{{ lang.t(job.role) }}</span>
