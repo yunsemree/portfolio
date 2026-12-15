@@ -153,36 +153,31 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'can-telemetri',
-    title: { tr: 'CAN Telemetri', en: 'CAN Telemetry' },
+    slug: 'obd2',
+    title: { tr: 'OBD‑2 Okuma, Yazma ve Kodlama', en: 'OBD‑II Read, Write and Coding' },
     kind: { tr: 'Gömülü yazılım ve mobil, geliştirme aşamasında', en: 'Embedded and mobile, in development' },
     summary: {
-      tr: 'Arabanın kendi verisini okuyup telefona taşıyan gömülü yazılım ve uygulaması.',
-      en: 'Embedded software and an app that bring a car’s own data to your phone.',
+      tr: 'Araçtan OBD‑2 üzerinden veri okuyan, ayar yazan ve kodlama yapan gömülü yazılım ve telefon uygulaması.',
+      en: 'Embedded software and a phone app that read data from a car over OBD‑II, write settings and do coding.',
     },
     details: [
       {
-        tr: 'ESP32, aracın CAN‑bus/OBD‑II verisini okuyor; Bluetooth veya WiFi üzerinden telefondaki Flutter uygulamasına aktarıyor.',
-        en: 'An ESP32 reads the vehicle’s CAN‑bus/OBD‑II data and sends it over Bluetooth or WiFi to a Flutter app.',
+        tr: 'ESP32, aracın OBD‑2 portuna bağlanıp Bluetooth veya WiFi üzerinden telefondaki Flutter uygulamasıyla konuşuyor.',
+        en: 'An ESP32 plugs into the car’s OBD‑II port and talks to a Flutter app on the phone over Bluetooth or WiFi.',
+      },
+      {
+        tr: 'Canlı veri ve arıza kodlarını okuma, arıza kodlarını silme, modüllere ayar yazma ve kodlama.',
+        en: 'Reading live data and fault codes, clearing fault codes, writing settings to modules and coding.',
       },
     ],
-    stack: ['ESP32', 'C++', 'CAN‑bus / OBD‑II', 'Flutter'],
+    stack: ['ESP32', 'C++', 'OBD‑II', 'Flutter'],
     image: 'work/can.svg',
     imageAlt: { tr: 'Telefona bağlanan OBD‑II soketi, çizim', en: 'OBD‑II connector wired to a phone, drawing' },
     width: 1500,
     height: 1100,
     bg: '#1f4be0',
     ink: '#f4f6fc',
-    shots: [
-      [
-        { src: 'work/can-ana.webp', alt: { tr: 'Aracın devir, hız ve sıcaklık bilgisi', en: 'The car’s rpm, speed and temperature' }, width: 780, height: 1688 },
-        { src: 'work/can-devir.webp', alt: { tr: 'Motor devri göstergesi', en: 'Engine speed gauge' }, width: 780, height: 1688 },
-      ],
-      [
-        { src: 'work/can-ham.webp', alt: { tr: 'Ham CAN çerçeveleri, değişen baytlar işaretli', en: 'Raw CAN frames with changing bytes highlighted' }, width: 780, height: 1688 },
-        { src: 'work/can-ariza.webp', alt: { tr: 'Okunan arıza kodları', en: 'Fault codes read from the car' }, width: 780, height: 1688 },
-      ],
-    ],
+    shots: [],
   },
 ];
 

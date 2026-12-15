@@ -24,16 +24,18 @@
     </div>
   </section>
 
-  <section class="shots">
-    @for (row of project().shots; track $index) {
-      <div class="row" [class.phones]="row.length > 1">
-        @for (shot of row; track shot.src) {
-          <img [src]="shot.src" [alt]="lang.t(shot.alt)" [width]="shot.width" [height]="shot.height" loading="lazy" />
-        }
-      </div>
-    }
-    <p>{{ lang.t(ui.sample) }}</p>
-  </section>
+  @if (project().shots.length) {
+    <section class="shots">
+      @for (row of project().shots; track $index) {
+        <div class="row" [class.phones]="row.length > 1">
+          @for (shot of row; track shot.src) {
+            <img [src]="shot.src" [alt]="lang.t(shot.alt)" [width]="shot.width" [height]="shot.height" loading="lazy" />
+          }
+        </div>
+      }
+      <p>{{ lang.t(ui.sample) }}</p>
+    </section>
+  }
 
   <a class="next" [routerLink]="['/proje', next().slug]">
     <span>{{ lang.t(ui.next) }}</span>
